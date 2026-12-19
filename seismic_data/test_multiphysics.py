@@ -1,6 +1,6 @@
 """Analytic checks for every solver plus an end-to-end build.
 
-    python wave/multiphysics/test_multiphysics.py          # ~1 min
+    python seismic_data/test_multiphysics.py          # ~1 min
 
 Each solver is compared with a closed-form solution, not with itself:
 DC against the half-space and the two-layer image series, MT against the 1-D

@@ -72,5 +72,5 @@ output/
 *.log
 *.blg
 
-# multi-physics dataset output (wave/multiphysics/build_dataset.py)
+# multi-physics dataset output (seismic_data/build_dataset.py)
 multiphysics_data/

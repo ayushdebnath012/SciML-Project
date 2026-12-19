@@ -1,7 +1,7 @@
 """Generate the multi-physics dataset in OpenFWI's chunked layout.
 
-    python wave/multiphysics/build_dataset.py --out multiphysics_data/LayeredAB --n-train 2000 --n-val 500 --jobs 8
-    python wave/multiphysics/build_dataset.py --test                    # 6 tiny samples, a minute
+    python seismic_data/build_dataset.py --out multiphysics_data/LayeredAB --n-train 2000 --n-val 500 --jobs 8
+    python seismic_data/build_dataset.py --test                    # 6 tiny samples, a minute
 
 Every sample is one latent geology (geology.py) and its three forward
 responses. Files, per modality, in chunks of --chunk samples numbered from 1
@@ -220,7 +220,7 @@ def main():
         run_generation([(int(s), cfg) for s in seeds[a.n_train:]], make_sample, writer, a.jobs, "val")
         val_ids = [k for k in writer.ids if k not in train_ids]
     else:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "openfwi"))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "wave" / "openfwi"))
         from openfwi_data import split_paths                                  # noqa: E402
         root, dataset = a.from_openfwi
         ids = {}

@@ -25,10 +25,10 @@ loaders, metrics and plots carry over.
 ## Build
 
 ```bash
-uv run --with numpy --with scipy python wave/multiphysics/build_dataset.py --test            # 6 samples, ~20 s
-uv run --with numpy --with scipy python wave/multiphysics/build_dataset.py \
+uv run --with numpy --with scipy python seismic_data/build_dataset.py --test            # 6 samples, ~20 s
+uv run --with numpy --with scipy python seismic_data/build_dataset.py \
     --out multiphysics_data/LayeredAB --n-train 2000 --n-val 500 --jobs 8                     # ~1 h on a laptop
-uv run --with numpy --with scipy python wave/multiphysics/test_multiphysics.py               # analytic checks, ~30 s
+uv run --with numpy --with scipy python seismic_data/test_multiphysics.py               # analytic checks, ~30 s
 ```
 
 `--from-openfwi ROOT DATASET` instead reuses real OpenFWI velocity models and
